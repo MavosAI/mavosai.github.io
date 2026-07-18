@@ -95,7 +95,7 @@ function pageTemplate(page, body) {
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#f5f5f7">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'">
     <meta name="description" content="${escapeHtml(page.description)}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MAVOS">
@@ -192,5 +192,20 @@ await writeFile(
   `User-agent: *\nAllow: /\nSitemap: ${siteOrigin}/sitemap.xml\n`,
   'utf8',
 );
+
+const llms = `# MAVOS
+
+> MAVOS Company Limited builds focused software, starting with Envi.
+
+## Public pages
+
+${pages
+  .map(
+    (page) =>
+      `- [${page.title}](${siteOrigin}${page.path}): ${page.description}`,
+  )
+  .join('\n')}
+`;
+await writeFile(join(root, 'llms.txt'), llms, 'utf8');
 
 console.log(`Built ${pages.length} pages from ${sourceFiles.length} Markdown files.`);

@@ -2,7 +2,7 @@
 
 This repository publishes the static website at [mavos.org](https://mavos.org/).
 
-Markdown in `content/` is canonical. `npm run build` renders the public HTML companions, the sitemap, and `robots.txt`. Generated HTML is committed so GitHub Pages can serve the site without a server-side runtime.
+Markdown in `content/` is canonical. `npm run build` renders the public HTML companions, the sitemap, `robots.txt`, and `llms.txt`. Generated files are committed so GitHub Pages can serve the site without a server-side runtime.
 
 ## Local development
 

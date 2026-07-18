@@ -40,6 +40,7 @@ for (const htmlPath of htmlFiles) {
   for (const required of [
     '<html lang="en">',
     '<meta name="viewport"',
+    "connect-src 'self'",
     '<link rel="canonical"',
     '<main id="content"',
     'Skip to content',
@@ -55,6 +56,9 @@ for (const htmlPath of htmlFiles) {
   }
   if (/\bTODO\b|\bTBD\b/iu.test(html)) {
     failures.push(`${htmlPath}: contains an unresolved placeholder`);
+  }
+  if (html.includes("connect-src 'none'")) {
+    failures.push(`${htmlPath}: blocks same-origin discovery requests`);
   }
 
   for (const match of html.matchAll(/href="([^"]+)"/gu)) {
@@ -82,6 +86,39 @@ for (const route of [
   } catch {
     failures.push(`missing required public route ${route}`);
   }
+}
+
+for (const metadataPath of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
+  try {
+    await access(join(root, metadataPath));
+  } catch {
+    failures.push(`missing required discovery file ${metadataPath}`);
+  }
+}
+
+const robots = await readFile(join(root, 'robots.txt'), 'utf8');
+if (!robots.includes('Sitemap: https://mavos.org/sitemap.xml')) {
+  failures.push('robots.txt: missing canonical sitemap URL');
+}
+
+try {
+  const llms = await readFile(join(root, 'llms.txt'), 'utf8');
+  if (!llms.startsWith('# MAVOS\n')) {
+    failures.push('llms.txt: must start with a MAVOS heading');
+  }
+  for (const route of [
+    '/envi/',
+    '/envi/support/',
+    '/envi/privacy/',
+    '/envi/terms/',
+    '/envi/delete-account/',
+  ]) {
+    if (!llms.includes(`https://mavos.org${route}`)) {
+      failures.push(`llms.txt: missing public route ${route}`);
+    }
+  }
+} catch {
+  // The required-file check above reports the missing file.
 }
 
 if (failures.length > 0) {
