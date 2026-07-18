@@ -96,9 +96,13 @@ for (const metadataPath of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
   }
 }
 
-const robots = await readFile(join(root, 'robots.txt'), 'utf8');
-if (!robots.includes('Sitemap: https://mavos.org/sitemap.xml')) {
-  failures.push('robots.txt: missing canonical sitemap URL');
+try {
+  const robots = await readFile(join(root, 'robots.txt'), 'utf8');
+  if (!robots.includes('Sitemap: https://mavos.org/sitemap.xml')) {
+    failures.push('robots.txt: missing canonical sitemap URL');
+  }
+} catch {
+  // The required-file check above reports the missing file.
 }
 
 try {
