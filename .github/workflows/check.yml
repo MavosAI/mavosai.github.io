@@ -1,0 +1,33 @@
+name: Check public site
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build and check generated site
+        run: npm run check
+      - name: Require committed generated output
+        run: |
+          if test -n "$(git status --porcelain)"; then
+            git status --short
+            exit 1
+          fi
