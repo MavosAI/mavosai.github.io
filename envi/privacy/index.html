@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'">
+    <meta name="description" content="How MAVOS processes selected text, account data, service records, support messages, and account deletion for public Envi services.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MAVOS">
+    <meta property="og:title" content="Envi Privacy Notice - MAVOS">
+    <meta property="og:description" content="How MAVOS processes selected text, account data, service records, support messages, and account deletion for public Envi services.">
+    <meta property="og:url" content="https://mavos.org/envi/privacy/">
+    <title>Envi Privacy Notice - MAVOS</title>
+    <link rel="canonical" href="https://mavos.org/envi/privacy/">
+    <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+  </head>
+  <body>
+    <!-- Generated from Markdown in content/. Do not edit this HTML directly. -->
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>MAVOS</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a href="/envi/" aria-current="page">Envi</a>
+          <a href="/envi/support/">Support</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content" class="page-shell">
+      <header class="page-heading">
+        <p class="eyebrow">Privacy</p>
+        <h1>Envi Privacy Notice</h1>
+        <p class="lede">How MAVOS processes selected text, account data, service records, support messages, and account deletion for public Envi services.</p>
+      </header>
+      <div class="notice" role="note"><strong>Release status</strong><p>This pre-release notice applies to support messages sent now and describes the public Envi service planned for launch. MAVOS legal review is required before the first public build.</p></div>
+      <article class="prose prose--legal">
+<p>Last updated: 18 July 2026</p>
+<p>MAVOS Company Limited, a company established in Vietnam, is the Publisher of Envi. This notice explains what MAVOS and its service providers process when you use the public Envi application, website, account, and support channels.</p>
+<p>Envi source builds using developer-only provider adapters are not a public service and are outside the public account and provider routing described here.</p>
+<h2>The short version</h2>
+<ul>
+<li>Envi sends selected text only after you invoke a translation action.</li>
+<li>MAVOS does not store Selection, Translation, Dictionary, clipboard, voice text, or audio content in its product database, application logs, analytics, crash reports, or backups.</li>
+<li>Translation content remains ephemeral in MAVOS systems, but a selected official provider processes it and may have its own limited retention.</li>
+<li>MAVOS keeps the minimum account, session, quota, security, operational, purchase, and legally required finance records needed to run the service.</li>
+<li>Envi has no advertising, third-party analytics, session replay, donated examples, saved translation history, or data-broker sharing.</li>
+</ul>
+<h2>Data you choose to send</h2>
+<h3>Selected text and language settings</h3>
+<p>When you use the Translation Shortcut or an enabled selection control, Envi sends the active selected text and the source and target language settings over encrypted connections to the Envi backend. The backend authorizes the request and sends it to the provider selected for that capability and service tier.</p>
+<p>MAVOS releases request content after completion, cancellation, replacement, timeout, or disconnection. Envi does not use selected text to build advertising profiles or train a MAVOS model.</p>
+<h3>Support messages</h3>
+<p>MAVOS receives the message and contact details you choose to include when you email support. Do not send confidential selected text, passwords, credentials, payment-card data, or identity documents unless MAVOS has provided a specific private channel and explained why the information is needed.</p>
+<h2>Provider routing</h2>
+<p>Public Envi uses official providers through the Envi backend. Routing is deterministic and does not silently retry the same text with another provider.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Recipient</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Free Tier single-word or sentence translation</td>
+<td>Google Gemini 3.1 Flash-Lite</td>
+</tr>
+<tr>
+<td>Paid Tier sentence translation</td>
+<td>Google Gemini 3.1 Flash-Lite</td>
+</tr>
+<tr>
+<td>Paid Tier single word with automatic source detection</td>
+<td>Google Gemini 3.1 Flash-Lite</td>
+</tr>
+<tr>
+<td>Paid Tier single word with an explicit source language</td>
+<td>Microsoft Azure Translator</td>
+</tr>
+<tr>
+<td>Paid Tier dictionary for an eligible explicit-source single word</td>
+<td>Microsoft Azure Translator</td>
+</tr>
+<tr>
+<td>Optional Paid Voice</td>
+<td>Google Cloud Text-to-Speech</td>
+</tr>
+<tr>
+<td>System Voice</td>
+<td>The operating system voice on your device, without a remote Envi voice request</td>
+</tr>
+</tbody></table>
+<p>Provider facts relevant to your choice:</p>
+<ul>
+<li>Standard Gemini API abuse monitoring retains prompts and responses for 55 days and can allow authorized human review of flagged content. MAVOS will not launch this route unless it accepts that production condition or confirms approved zero-data-retention eligibility. See <a href="https://ai.google.dev/gemini-api/docs/usage-policies">Gemini API usage policies</a> and <a href="https://ai.google.dev/gemini-api/docs/zdr">zero data retention</a>.</li>
+<li>Microsoft states that Azure Translator does not store submitted text or translations for the synchronous text-translation service. See <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/translator/data-privacy-security">Azure Translator data, privacy, and security</a>.</li>
+<li>Google states that Cloud Text-to-Speech does not log customer text or audio data. See <a href="https://cloud.google.com/text-to-speech/docs/data-logging">Cloud Text-to-Speech data logging</a>.</li>
+</ul>
+<p>MAVOS will update this notice if the released provider, product configuration, or contract changes.</p>
+<h2>Account and authentication data</h2>
+<p>Every public plan requires an Envi Account authenticated with Google or Apple. Successful provider sign-in verifies the provider identity. Google and Apple identities create separate Envi Accounts even if they expose the same email address. Envi v1 does not link or merge them.</p>
+<p>Google Identity Platform or Sign in with Apple processes the information needed to authenticate you. Provider-managed identity metadata can include an email address and authentication network records. The Envi product database uses an opaque account identifier, provider identifier, one-way identity fingerprint, bounded provider deletion handle, timestamps, disabled state, and current service tier. MAVOS does not copy the account email into its ordinary product records.</p>
+<p>The desktop stores only a rotating Envi session in the operating system&#39;s secure credential store. MAVOS stores credential hashes and bounded session-family records, not the usable desktop credential itself.</p>
+<h2>Service records MAVOS stores</h2>
+<p>MAVOS limits public service storage to:</p>
+<ul>
+<li>pseudonymous account and current service-tier records;</li>
+<li>short-lived sign-in attempts, one-time exchange records, and rotating session families;</li>
+<li>current-month quota counters and short concurrency leases;</li>
+<li>content-free provider observations containing route kind, provider class, outcome, admitted units, and a coarse latency bucket;</li>
+<li>verified purchase grants, webhook idempotency records, and minimal finance records after Paid Tier launches; and</li>
+<li>support or security correspondence you choose to send.</li>
+</ul>
+<p>Application logs do not contain request or response bodies, credentials, account emails, language values, client addresses, full user agents, provider request URLs, or stable account IDs. MAVOS does not enable product analytics, advertising identifiers, session replay, content fingerprints, saved history, or donated-example collection for v1.</p>
+<h2>Retention</h2>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Normal retention</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Selection, Translation, Dictionary, voice text, and audio in MAVOS systems</td>
+<td>Active request only, then released</td>
+</tr>
+<tr>
+<td>Sign-in attempt and one-time code</td>
+<td>Authorizes for up to 5 minutes; scheduled for database TTL cleanup within the following 24 hours</td>
+</tr>
+<tr>
+<td>Envi session family</td>
+<td>15-minute access window, 30-day idle maximum, and 180-day absolute maximum, or earlier revocation</td>
+</tr>
+<tr>
+<td>Exchange idempotency record</td>
+<td>24 hours</td>
+</tr>
+<tr>
+<td>Current usage counters</td>
+<td>Current quota month; deleted with the account unless separately required as a finance record</td>
+</tr>
+<tr>
+<td>Content-free provider observation</td>
+<td>30 days</td>
+</tr>
+<tr>
+<td>Support or security case</td>
+<td>Normally 90 days after closure, unless a disclosed legal hold or dispute requires longer</td>
+</tr>
+<tr>
+<td>Account tombstone after deletion</td>
+<td>Scheduled for deletion within 30 days after deletion starts</td>
+</tr>
+<tr>
+<td>Purchase and finance record</td>
+<td>Only for the legally approved tax, refund, chargeback, accounting, or dispute period</td>
+</tr>
+</tbody></table>
+<p>The production launch configuration will keep Firestore scheduled backups disabled and exclude public Cloud Run request logs from ordinary application-log storage. Cloud-provider administrative audit records that MAVOS cannot disable can remain for the provider&#39;s fixed period, currently 400 days. Envi does not put selected text or translation responses into those administrative records.</p>
+<p>Authentication-provider deletion can take longer than deletion from live Envi product systems. Google documents that deletion from Firebase systems and backups can take up to 180 days, while some authentication IP records are retained for a limited fraud-prevention period. See <a href="https://firebase.google.com/support/privacy/">Privacy and Security in Firebase</a>.</p>
+<h2>Account deletion</h2>
+<p>You can start deletion from Account Settings in Envi. Deletion immediately disables the Envi Account, revokes all Envi session families, rejects new provider work, cancels active work on the current device, and clears the local secure session. MAVOS then initiates identity-provider deletion and schedules non-required live account data for deletion within 30 days.</p>
+<p>Account deletion does not cancel a subscription billed by Apple or a merchant of record. You must cancel billing at its source. Financial records can remain only when law or a live tax, refund, chargeback, accounting, or dispute duty requires them. Read the complete <a href="/envi/delete-account/">account deletion instructions</a>.</p>
+<h2>Website data</h2>
+<p>MAVOS does not place analytics cookies, advertising pixels, or tracking scripts on this website. The site is hosted by GitHub Pages, so GitHub can process ordinary web-request information needed to deliver and secure the pages under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+<p>If you follow a link to a Store, identity provider, billing provider, or another website, that service&#39;s privacy notice applies to its processing.</p>
+<h2>International processing</h2>
+<p>MAVOS operates from Vietnam. The launch backend is planned for the United States, and Firebase Authentication processing is US-based. Google, Microsoft, Apple, GitHub, Stores, and a future merchant of record may process data in other countries under their contracts and privacy terms. MAVOS will publish the final vendor register and transfer disclosures required for launch after legal and contract review.</p>
+<h2>Security</h2>
+<p>Envi uses encrypted network connections, operating-system secure credential storage, restricted service identities, protected secrets, role-based production access, and content-free operational logs. No system is completely secure. Contact MAVOS promptly if you believe an Envi Account or service has been compromised.</p>
+<h2>Your choices and rights</h2>
+<p>You can:</p>
+<ul>
+<li>avoid sending selected text by not invoking Envi;</li>
+<li>choose System Voice instead of cloud voice;</li>
+<li>sign out and clear the current device session;</li>
+<li>delete the Envi Account from the application; and</li>
+<li>contact MAVOS about access, correction, deletion, objection, restriction, or another right available under applicable law.</li>
+</ul>
+<p>MAVOS may need to verify the request without asking for your password or full provider credential. Some records cannot be deleted immediately when a legal duty requires retention, but they remain separated from product access and are deleted when that duty ends.</p>
+<h2>Children</h2>
+<p>Envi is a general productivity tool and is not directed to children. If you believe a child has provided personal data contrary to applicable requirements, contact MAVOS so the request can be reviewed.</p>
+<h2>Contact and changes</h2>
+<p>Until MAVOS domain mailboxes are activated, contact <a href="mailto:willnguyen.services@gmail.com">willnguyen.services@gmail.com</a> with the subject <strong>Envi Privacy</strong>. Do not include passwords, session credentials, or sensitive selected text.</p>
+<p>MAVOS will post material changes at this URL and update the date above. A change to provider routing, stored data, retention, analytics, or advertising requires a corresponding product and privacy review before it takes effect.</p>
+
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-shell">
+        <div>
+          <strong>MAVOS Company Limited</strong>
+          <p>Independent software, thoughtfully made.</p>
+        </div>
+        <nav aria-label="Legal and support">
+          <a href="/envi/support/">Support</a>
+          <a href="/envi/privacy/">Privacy</a>
+          <a href="/envi/terms/">Terms</a>
+          <a href="/envi/delete-account/">Delete account</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

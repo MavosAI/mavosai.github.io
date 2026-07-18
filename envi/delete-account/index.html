@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'">
+    <meta name="description" content="Start Envi Account deletion, understand what happens immediately, and cancel billing separately at its source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MAVOS">
+    <meta property="og:title" content="Delete your Envi Account - MAVOS">
+    <meta property="og:description" content="Start Envi Account deletion, understand what happens immediately, and cancel billing separately at its source.">
+    <meta property="og:url" content="https://mavos.org/envi/delete-account/">
+    <title>Delete your Envi Account - MAVOS</title>
+    <link rel="canonical" href="https://mavos.org/envi/delete-account/">
+    <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+  </head>
+  <body>
+    <!-- Generated from Markdown in content/. Do not edit this HTML directly. -->
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>MAVOS</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a href="/envi/" aria-current="page">Envi</a>
+          <a href="/envi/support/">Support</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content" class="page-shell">
+      <header class="page-heading">
+        <p class="eyebrow">Account control</p>
+        <h1>Delete your Envi Account</h1>
+        <p class="lede">Start Envi Account deletion, understand what happens immediately, and cancel billing separately at its source.</p>
+      </header>
+      <div class="notice" role="note"><strong>Release status</strong><p>Public Envi accounts are not yet available. These instructions describe the deletion flow implemented for the planned public release.</p></div>
+      <article class="prose prose--legal">
+<p>Deleting your Envi Account is different from signing out or uninstalling Envi. Deletion removes access on every device and cannot be undone.</p>
+<h2>Delete from Envi</h2>
+<p>When a public build is available:</p>
+<ol>
+<li>Open <strong>Envi Options</strong>.</li>
+<li>Find the <strong>Account</strong> section.</li>
+<li>Select <strong>Delete Account</strong>.</li>
+<li>Review the account-access and billing warnings, then select <strong>Continue</strong>.</li>
+<li>Select <strong>Delete Account</strong> again to confirm permanent deletion.</li>
+<li>Keep Envi open while the request finishes. Your system browser can open so you can reauthenticate the same Google or Apple identity.</li>
+</ol>
+<p>If reauthentication opens, sign in with the provider identity already attached to the account being deleted. A different identity cannot redirect deletion and will be signed out from that attempt.</p>
+<h2>What happens immediately</h2>
+<p>After the backend accepts deletion, Envi:</p>
+<ul>
+<li>permanently disables the Envi Account;</li>
+<li>revokes every Envi session family across devices;</li>
+<li>rejects new Translation, Dictionary, and remote Voice requests;</li>
+<li>cancels active work on the current device;</li>
+<li>clears the current device&#39;s secure session; and</li>
+<li>deletes current usage projections.</li>
+</ul>
+<p>A remote provider request accepted before the deletion tombstone is committed can already be executing. Envi closes active work on the current device through its normal cancellation path, but the first public version does not claim a separate cross-instance cancellation channel.</p>
+<h2>Deletion timeline</h2>
+<p>MAVOS initiates deletion of the associated authentication-provider user and schedules non-required live Envi Account metadata for deletion within 30 days. Short-lived sign-in and exchange records expire sooner under their normal schedules. Session records are revoked immediately and have a deletion schedule no later than their 30-day idle deadline.</p>
+<p>Google documents that removal from Firebase systems and backups can take up to 180 days. Some provider administrative or fraud-prevention records follow provider-controlled retention. MAVOS configures those records not to contain selected text or translation responses.</p>
+<p>MAVOS retains a purchase or finance record after account deletion only when a law, tax, refund, chargeback, accounting, or dispute duty requires it. Those records are separated from product access, restricted, reduced to the minimum fields, and deleted when the approved period ends.</p>
+<p>Envi has no saved Selection, Translation, Dictionary, clipboard, voice-text, or audio history to delete from a MAVOS product database.</p>
+<h2>Cancel billing separately</h2>
+<blockquote>
+<p>Deleting your Envi Account does not cancel an Apple or merchant-of-record subscription. Cancel at the billing source shown in Envi before deleting the account if you do not want the subscription to renew.</p>
+</blockquote>
+<p>Paid subscriptions are not yet offered. When billing launches, this page will link directly to each supported cancellation destination.</p>
+<h2>If you cannot access Envi</h2>
+<p>Email <a href="mailto:willnguyen.services@gmail.com">willnguyen.services@gmail.com</a> with the subject <strong>Envi Account Deletion</strong>. Explain that you cannot use the in-app action and identify whether you signed in with Google or Apple.</p>
+<p>Do not email a password, one-time code, provider token, Envi session credential, payment-card number, selected text, or identity-document scan. MAVOS will provide a private verification path if additional proof is necessary.</p>
+<h2>After deletion</h2>
+<p>You can later sign in again and create a new Envi Account. The first public version does not restore deleted preferences, usage, entitlement bindings, or history. A new account does not automatically recover a subscription that remained bound to a deleted account; billing support and the applicable Store rules determine any available remedy.</p>
+<p>For more detail, read the <a href="/envi/privacy/">Envi Privacy Notice</a> or <a href="/envi/support/">contact Envi Support</a>.</p>
+
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-shell">
+        <div>
+          <strong>MAVOS Company Limited</strong>
+          <p>Independent software, thoughtfully made.</p>
+        </div>
+        <nav aria-label="Legal and support">
+          <a href="/envi/support/">Support</a>
+          <a href="/envi/privacy/">Privacy</a>
+          <a href="/envi/terms/">Terms</a>
+          <a href="/envi/delete-account/">Delete account</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
