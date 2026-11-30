@@ -70,18 +70,9 @@ async function findMarkdownFiles(directory) {
   return files.sort();
 }
 
-function navItem(href, label, pagePath) {
-  const current =
-    href === '/'
-      ? pagePath === '/'
-      : href === '/envi/support/'
-        ? pagePath === href
-        : pagePath.startsWith(href) && pagePath !== '/envi/support/';
-  return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${label}</a>`;
-}
-
 function pageTemplate(page, body) {
   const title = page.path === '/' ? page.title : `${page.title} - MAVOS`;
+  const isHome = page.path === '/';
   const canonical = `${siteOrigin}${page.path}`;
   const notice = page.notice
     ? `<div class="notice" role="note"><strong>Release status</strong><p>${escapeHtml(page.notice)}</p></div>`
@@ -97,6 +88,7 @@ function pageTemplate(page, body) {
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'">
     <meta name="description" content="${escapeHtml(page.description)}">
+    ${isHome ? '' : '<meta name="robots" content="noindex">'}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MAVOS">
     <meta property="og:title" content="${escapeHtml(title)}">
@@ -114,26 +106,26 @@ function pageTemplate(page, body) {
     <header class="site-header">
       <div class="nav-shell">
         <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true">M</span>
-          <span>MAVOS</span>
+          <img src="/assets/images/logo.png" width="150" height="50" alt="MAVOS">
         </a>
         <nav aria-label="Primary navigation">
-          ${navItem('/', 'Home', page.path)}
-          ${navItem('/envi/', 'Envi', page.path)}
-          ${navItem('/envi/support/', 'Support', page.path)}
+          <a href="/#about">About</a>
+          <a href="/#products">Products</a>
+          <a href="/#contact">Contact</a>
         </nav>
       </div>
     </header>
-    <main id="content" class="page-shell">
+    <main id="content" class="page-shell${isHome ? ' page-shell--home' : ''}">
       <header class="page-heading">
         <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
         <h1>${escapeHtml(page.title)}</h1>
         <p class="lede">${escapeHtml(page.description)}</p>
+        ${isHome ? '<a class="hero-link" href="#products">Discover our products <span aria-hidden="true">↓</span></a>' : ''}
       </header>
       ${notice}
-      <article class="prose${page.kind ? ` prose--${escapeHtml(page.kind)}` : ''}">
+      <${isHome ? 'div' : 'article'} class="${isHome ? 'home-content' : `prose${page.kind ? ` prose--${escapeHtml(page.kind)}` : ''}`}">
 ${body}
-      </article>
+      </${isHome ? 'div' : 'article'}>
     </main>
     <footer class="site-footer">
       <div class="footer-shell">
@@ -141,11 +133,10 @@ ${body}
           <strong>MAVOS Company Limited</strong>
           <p>Independent software, thoughtfully made.</p>
         </div>
-        <nav aria-label="Legal and support">
-          <a href="/envi/support/">Support</a>
-          <a href="/envi/privacy/">Privacy</a>
-          <a href="/envi/terms/">Terms</a>
-          <a href="/envi/delete-account/">Delete account</a>
+        <nav aria-label="Company navigation">
+          <a href="/#about">About</a>
+          <a href="/#products">Products</a>
+          <a href="/#contact">Contact</a>
         </nav>
       </div>
     </footer>
@@ -183,7 +174,7 @@ for (const sourcePath of sourceFiles) {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((page) => `  <url><loc>${siteOrigin}${page.path}</loc></url>`).join('\n')}
+${pages.filter((page) => page.path === '/').map((page) => `  <url><loc>${siteOrigin}${page.path}</loc></url>`).join('\n')}
 </urlset>
 `;
 await writeFile(join(root, 'sitemap.xml'), sitemap, 'utf8');
@@ -195,11 +186,11 @@ await writeFile(
 
 const llms = `# MAVOS
 
-> MAVOS Company Limited builds focused software, starting with Envi.
+> MAVOS Company Limited builds focused software, including MavosLing.
 
 ## Public pages
 
-${pages
+${pages.filter((page) => page.path === '/')
   .map(
     (page) =>
       `- [${page.title}](${siteOrigin}${page.path}): ${page.description}`,

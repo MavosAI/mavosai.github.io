@@ -7,13 +7,14 @@
     <meta name="theme-color" content="#f5f5f7">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'">
-    <meta name="description" content="MAVOS Company Limited builds focused software for everyday work, starting with Envi, a desktop translator designed to keep you in context.">
+    <meta name="description" content="MAVOS Company Limited is a software company in Vietnam building useful, focused digital products, including MavosLing.">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MAVOS">
-    <meta property="og:title" content="Software that stays out of your way">
-    <meta property="og:description" content="MAVOS Company Limited builds focused software for everyday work, starting with Envi, a desktop translator designed to keep you in context.">
+    <meta property="og:title" content="Thoughtful software for everyday life">
+    <meta property="og:description" content="MAVOS Company Limited is a software company in Vietnam building useful, focused digital products, including MavosLing.">
     <meta property="og:url" content="https://mavos.org/">
-    <title>Software that stays out of your way</title>
+    <title>Thoughtful software for everyday life</title>
     <link rel="canonical" href="https://mavos.org/">
     <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -25,40 +26,51 @@
     <header class="site-header">
       <div class="nav-shell">
         <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true">M</span>
-          <span>MAVOS</span>
+          <img src="/assets/images/logo.png" width="150" height="50" alt="MAVOS">
         </a>
         <nav aria-label="Primary navigation">
-          <a href="/" aria-current="page">Home</a>
-          <a href="/envi/">Envi</a>
-          <a href="/envi/support/">Support</a>
+          <a href="/#about">About</a>
+          <a href="/#products">Products</a>
+          <a href="/#contact">Contact</a>
         </nav>
       </div>
     </header>
-    <main id="content" class="page-shell">
+    <main id="content" class="page-shell page-shell--home">
       <header class="page-heading">
         <p class="eyebrow">MAVOS Company Limited</p>
-        <h1>Software that stays out of your way</h1>
-        <p class="lede">MAVOS Company Limited builds focused software for everyday work, starting with Envi, a desktop translator designed to keep you in context.</p>
+        <h1>Thoughtful software for everyday life</h1>
+        <p class="lede">MAVOS Company Limited is a software company in Vietnam building useful, focused digital products, including MavosLing.</p>
+        <a class="hero-link" href="#products">Discover our products <span aria-hidden="true">↓</span></a>
       </header>
 
-      <article class="prose prose--product">
-<p>MAVOS is an independent software publisher in Vietnam. We build small, purposeful products with clear controls, restrained data use, and support that treats people with respect.</p>
-<h2>Meet Envi</h2>
-<p>Envi translates selected text beside the application you are already using. Choose text, invoke Envi, and read the translation near your pointer without moving the task into a browser tab.</p>
-<p>The first public release is in preparation for the Mac App Store, Microsoft Store, and Snap Store. There is no signed public download yet.</p>
-<p><a href="/envi/">Explore Envi</a> or <a href="/envi/support/">read the release support notes</a>.</p>
-<h2>Product principles</h2>
-<ul>
-<li><strong>Explicit action.</strong> Envi translates after you use its shortcut or an enabled selection control.</li>
-<li><strong>Minimal product data.</strong> MAVOS does not build a history of your selections, translations, dictionary results, or audio.</li>
-<li><strong>Clear service boundaries.</strong> Public pages explain when text leaves the device, which provider receives it, and what each service tier includes.</li>
-<li><strong>Platform-native distribution.</strong> Public builds are being prepared for the official stores on each supported desktop platform.</li>
-</ul>
-<h2>Contact</h2>
-<p>For Envi product or account help, use the <a href="/envi/support/">Envi Support page</a>. Until MAVOS domain mailboxes are activated, the public contact channel is <a href="mailto:willnguyen.services@gmail.com">willnguyen.services@gmail.com</a>.</p>
-
-      </article>
+      <div class="home-content">
+<section class="home-intro" id="about" aria-labelledby="about-title">
+  <div><p class="section-label">About MAVOS</p><h2 id="about-title">Made with purpose.<br>Built for people.</h2></div>
+  <div class="intro-copy">
+    <p>MAVOS Company Limited is an independent software company based in Vietnam. We create digital products that make everyday tasks feel simpler and more natural.</p>
+    <p>From language tools to future ideas, we focus on useful details, clear experiences, and software that respects the people who use it.</p>
+  </div>
+</section><section class="products-section" id="products" aria-labelledby="products-title">
+  <div class="section-heading">
+    <div><p class="section-label">Our products</p><h2 id="products-title">Small ideas. Real impact.</h2></div>
+    <p>Purposeful tools for the moments that matter.</p>
+  </div>
+  <article class="product-card">
+    <div class="product-copy">
+      <p class="product-category">Language &amp; productivity</p>
+      <h3>MavosLing</h3>
+      <p>Translate text, improve your writing, transcribe audio, and extract text from images and PDFs. MavosLing brings everyday language tools closer to your work.</p>
+      <a class="product-link" href="https://mavosling.com/">Visit MavosLing <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="product-art" aria-hidden="true">
+      <div class="translation-card"><span class="translation-label">A little more understanding</span><span class="translation-original">Hello, world.</span><span class="translation-divider"></span><span class="translation-result">Xin chào, thế giới.</span><span class="translation-caption">Language, closer to you.</span></div>
+    </div>
+  </article>
+</section><section class="contact-section" id="contact" aria-labelledby="contact-title">
+  <div><p class="section-label">Get in touch</p><h2 id="contact-title">Let's start a conversation.</h2></div>
+  <div><p>Have a question about MAVOS or our products? We would be happy to hear from you.</p><a href="mailto:support@mavos.org">support@mavos.org <span aria-hidden="true">↗</span></a></div>
+</section>
+      </div>
     </main>
     <footer class="site-footer">
       <div class="footer-shell">
@@ -66,11 +78,10 @@
           <strong>MAVOS Company Limited</strong>
           <p>Independent software, thoughtfully made.</p>
         </div>
-        <nav aria-label="Legal and support">
-          <a href="/envi/support/">Support</a>
-          <a href="/envi/privacy/">Privacy</a>
-          <a href="/envi/terms/">Terms</a>
-          <a href="/envi/delete-account/">Delete account</a>
+        <nav aria-label="Company navigation">
+          <a href="/#about">About</a>
+          <a href="/#products">Products</a>
+          <a href="/#contact">Contact</a>
         </nav>
       </div>
     </footer>
