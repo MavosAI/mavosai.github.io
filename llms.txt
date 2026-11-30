@@ -1,12 +1,7 @@
 # MAVOS
 
-> MAVOS Company Limited builds focused software, starting with Envi.
+> MAVOS Company Limited builds focused software, including MavosLing.
 
 ## Public pages
 
-- [Delete your Envi Account](https://mavos.org/envi/delete-account/): Start Envi Account deletion, understand what happens immediately, and cancel billing separately at its source.
-- [Envi Privacy Notice](https://mavos.org/envi/privacy/): How MAVOS processes selected text, account data, service records, support messages, and account deletion for public Envi services.
-- [Translate where you work](https://mavos.org/envi/): Envi is a focused desktop translator that presents selected-text translation beside your current task.
-- [Envi Support](https://mavos.org/envi/support/): Get installation, translation, account, privacy, and deletion help for Envi.
-- [Envi Terms of Service](https://mavos.org/envi/terms/): The terms for Envi accounts, software, service tiers, acceptable use, billing, support, and account deletion.
-- [Software that stays out of your way](https://mavos.org/): MAVOS Company Limited builds focused software for everyday work, starting with Envi, a desktop translator designed to keep you in context.
+- [Thoughtful software for everyday life](https://mavos.org/): MAVOS Company Limited is a software company in Vietnam building useful, focused digital products, including MavosLing.

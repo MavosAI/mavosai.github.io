@@ -22,7 +22,7 @@ npm run check
 
 ## Publishing rules
 
-- Keep product, support, privacy, terms, and account-deletion facts aligned with the Envi repository's accepted architecture and shipped behavior.
+- Keep product information aligned with the official MavosLing website. The legacy product pages link to its current support and legal pages.
 - Do not add analytics, advertising, session replay, tracking pixels, or third-party scripts without an explicit privacy decision.
 - Do not publish company documents, identity details, bank information, credentials, recovery material, or other private Publisher evidence.
 - Privacy and terms changes require MAVOS legal review before production publication.

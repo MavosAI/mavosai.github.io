@@ -110,16 +110,8 @@ try {
   if (!llms.startsWith('# MAVOS\n')) {
     failures.push('llms.txt: must start with a MAVOS heading');
   }
-  for (const route of [
-    '/envi/',
-    '/envi/support/',
-    '/envi/privacy/',
-    '/envi/terms/',
-    '/envi/delete-account/',
-  ]) {
-    if (!llms.includes(`https://mavos.org${route}`)) {
-      failures.push(`llms.txt: missing public route ${route}`);
-    }
+  if (!llms.includes('https://mavos.org/')) {
+    failures.push('llms.txt: missing company homepage');
   }
 } catch {
   // The required-file check above reports the missing file.
