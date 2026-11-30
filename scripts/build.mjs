@@ -70,6 +70,10 @@ async function findMarkdownFiles(directory) {
   return files.sort();
 }
 
+function isLegacyPage(page) {
+  return page.path.startsWith('/envi/');
+}
+
 function pageTemplate(page, body) {
   const title = page.path === '/' ? page.title : `${page.title} - MAVOS`;
   const isHome = page.path === '/';
@@ -88,7 +92,7 @@ function pageTemplate(page, body) {
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'">
     <meta name="description" content="${escapeHtml(page.description)}">
-    ${isHome ? '' : '<meta name="robots" content="noindex">'}
+    ${isLegacyPage(page) ? '<meta name="robots" content="noindex">' : ''}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MAVOS">
     <meta property="og:title" content="${escapeHtml(title)}">
@@ -172,9 +176,10 @@ for (const sourcePath of sourceFiles) {
   await writeFile(outputPath, pageTemplate(metadata, marked.parse(markdown)), 'utf8');
 }
 
+const publicPages = pages.filter((page) => !isLegacyPage(page));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter((page) => page.path === '/').map((page) => `  <url><loc>${siteOrigin}${page.path}</loc></url>`).join('\n')}
+${publicPages.map((page) => `  <url><loc>${siteOrigin}${page.path}</loc></url>`).join('\n')}
 </urlset>
 `;
 await writeFile(join(root, 'sitemap.xml'), sitemap, 'utf8');
@@ -190,7 +195,7 @@ const llms = `# MAVOS
 
 ## Public pages
 
-${pages.filter((page) => page.path === '/')
+${publicPages
   .map(
     (page) =>
       `- [${page.title}](${siteOrigin}${page.path}): ${page.description}`,
